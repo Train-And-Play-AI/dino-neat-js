@@ -25,9 +25,9 @@ export const Settings = {
 
     GRAVITY: 0.4,
     FPS: 30,
-    GAME_SPEED: 4,
+    GAME_SPEED: 5,
     GAME_SPEED_FACTOR: 0.01,
-    GAME_INIT_SPEED: 4,
+    GAME_INIT_SPEED: 5,
 
     POP_SIZE: 100,
     MAX_GEN: 50,

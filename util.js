@@ -1,4 +1,7 @@
 import { Settings } from "./settings.js"
+import {Cactus} from "./game/cactus.js"
+import {Bird} from "./game/bird.js"
+import { HumanPlayer } from "./player/human.js"
 
 export class Util {
 
@@ -61,6 +64,22 @@ export class Util {
     static draw(ctx, base, cloud, dinos, cactuses, birds, score, highest_score, gen, from_trainer) {
         ctx.clearRect(0, 0, Settings.WIN_WIDTH, Settings.WIN_HEIGHT)
 
+        base.draw(ctx)
+        cloud.draw(ctx)
+
+        dinos.map(dino => dino.draw(ctx))
+        cactuses.map(cactus => cactus.draw(ctx))
+        birds.map(bird => bird.draw(ctx))
+
+        ctx.font = "20px Arial"
+        ctx.fillText(`Score: ${score}`, 1000, 30)
+
+        if(from_trainer) {
+            ctx.fillText(`Highest Score: ${highest_score}`, 10, 30)
+            ctx.fillText(`Gen: ${gen}`, 10, 50)
+            ctx.fillText(`Dinos Alive: ${dinos.length}`, 10, 70)
+        }
+
        
         
     }
@@ -68,4 +87,6 @@ export class Util {
     static async delay(fps) {
         return new Promise(resolve => setTimeout(resolve, 1000/fps))
     }
+
+    
 }
